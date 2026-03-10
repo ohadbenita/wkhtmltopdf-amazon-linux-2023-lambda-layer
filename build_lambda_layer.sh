@@ -31,7 +31,7 @@ echo "Creating staging directories..."
 mkdir -p /package/bin /package/lib /package/fonts
 
 echo "Copying wkhtmltopdf binary..."
-cp /usr/local/bin/wkhtmltopdf /package/bin/
+cp /usr/local/bin/wkhtmlto* /package/bin/
 
 wget https://www.openssl.org/source/openssl-1.1.1u.tar.gz
 tar -xzf openssl-1.1.1u.tar.gz
@@ -82,6 +82,13 @@ mkdir -p /output
 cd /package
 zip -r /output/layer.zip .
 
-echo "Done! The layer ZIP is at /output/layer.zip"
-echo "Check its contents with: unzip -l /output/layer.zip"
+rm bin/wkhtmltopdf
+zip -r /output/layer-image-only.zip .
+
+rm bin/wkhtmltoimage
+cp /usr/local/bin/wkhtmltopdf /package/bin/
+zip -r /output/layer-pdf-only.zip .
+
+echo "Done! The layer ZIPs are at /output/"
+echo "You can check its contents with: unzip -t /output/layer.zip"
 exit 0
